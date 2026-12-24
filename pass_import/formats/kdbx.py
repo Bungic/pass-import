@@ -163,6 +163,8 @@ class KDBX(Formatter, PasswordImporter, PasswordExporter):
         group = os.path.dirname(path)
 
         kpgroup = self.keepass.root_group
+        # On Windows the root of the option --path can have a '/'
+        group = group.replace(os.altsep or os.sep, os.sep)
         for name in filter(None, group.split(os.sep)):
             # Only look at direct subgroups: a group with the same name can
             # exist elsewhere in the database.
